@@ -33,10 +33,9 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platforms;android-34
-            build-tools;34.0.0
+
+      - name: Install Android packages
+        run: yes | sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
       - name: Generate native Android project
         run: npx expo prebuild --platform android --no-install
